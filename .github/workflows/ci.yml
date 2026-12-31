@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+      - run: bundle exec puppet-lint manifests examples
+      - run: bundle exec metadata-json-lint metadata.json
+      - run: bundle exec rspec spec/classes spec/unit
+
+  # The GitHub Windows runners are Windows Servers: the DNS role is a real one
+  acceptance:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+      - run: gem install ffi minitar --no-document
+      - run: gem install openvox --version '~> 8' --no-document
+      - run: ./spec/acceptance/acceptance.ps1
+        shell: powershell

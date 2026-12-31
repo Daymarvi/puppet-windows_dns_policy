@@ -1,0 +1,6 @@
+/.bundle/
+/.yardoc/
+/Gemfile.lock
+/pkg/
+/vendor/
+/spec/fixtures/modules/

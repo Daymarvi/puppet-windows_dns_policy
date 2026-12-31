@@ -1,0 +1,8 @@
+---
+lookup_options:
+  windows_dns_policy::zone_scopes: &deep
+    merge:
+      strategy: deep
+      knockout_prefix: '--'
+  windows_dns_policy::client_subnets: *deep
+  windows_dns_policy::query_resolution_policies: *deep

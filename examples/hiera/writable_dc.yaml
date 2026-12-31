@@ -1,0 +1,16 @@
+---
+# Node level data of ONE writable domain controller: zone scopes and their
+# records are replicated by Active Directory.
+windows_dns_policy::zone_scopes:
+  'contoso.com/vpn_scope':
+    records:
+      rodc01:
+        data: '192.0.2.11'
+      rodc02:
+        data: '192.0.2.12'
+      # Several values, another type, a TTL
+      ldap:
+        data: ['192.0.2.11', '192.0.2.12']
+        ttl: 300
+      login/CNAME:
+        data: 'rodc01.contoso.com'

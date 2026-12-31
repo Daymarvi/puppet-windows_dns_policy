@@ -1,0 +1,17 @@
+---
+# Data shared by all the RODCs: client subnets and policies are local to each
+# DNS server. The fact replaces one hard coded policy per server.
+windows_dns_policy::restart_service: true
+
+windows_dns_policy::client_subnets:
+  vpn_subnet:
+    ipv4_subnet:
+      - '10.10.0.0/16'
+      - '10.20.0.0/16'
+
+windows_dns_policy::query_resolution_policies:
+  'contoso.com/vpn_policy':
+    action: allow
+    client_subnet: 'EQ,vpn_subnet'
+    server_interface_ip: "EQ,%{facts.networking.ip}"
+    zone_scope: 'vpn_scope,1'
